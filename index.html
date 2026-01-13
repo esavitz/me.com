@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ezra Savitz | Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0a0a0b;
+      --bg-secondary: #111113;
+      --bg-card: #18181b;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --accent-1: #22d3ee;
+      --accent-2: #a78bfa;
+      --accent-3: #f472b6;
+      --accent-4: #34d399;
+      --border: #27272a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated gradient background */
+    .gradient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: var(--bg-primary);
+    }
+
+    .gradient-bg::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(34, 211, 238, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(167, 139, 250, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(244, 114, 182, 0.1) 0%, transparent 40%);
+      animation: gradientMove 20s ease-in-out infinite;
+    }
+
+    @keyframes gradientMove {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(2%, 2%) rotate(1deg); }
+      66% { transform: translate(-1%, 1%) rotate(-1deg); }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(10, 10, 11, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      width: fit-content;
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-4);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.75rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: var(--bg-primary);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(34, 211, 238, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+      border-color: var(--text-secondary);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent-1);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-1);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Experience Section */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-1), var(--accent-2), var(--accent-3));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 3rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.5rem;
+      width: 12px;
+      height: 12px;
+      background: var(--bg-primary);
+      border: 3px solid var(--accent-1);
+      border-radius: 50%;
+      transform: translateX(-5px);
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent-1);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-company {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-highlights {
+      list-style: none;
+    }
+
+    .timeline-highlights li {
+      color: var(--text-secondary);
+      padding-left: 1.5rem;
+      position: relative;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .timeline-highlights li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 6px;
+      background: var(--accent-2);
+      border-radius: 50%;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .skill-category:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-2);
+    }
+
+    .skill-category h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-category h3 span {
+      font-size: 1.25rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      padding: 0.5rem 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent-1);
+      color: var(--text-primary);
+    }
+
+    /* Life Section - Interests */
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .life-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .life-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .life-card:hover {
+      transform: translateY(-8px);
+      border-color: transparent;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .life-card:hover::before {
+      opacity: 1;
+    }
+
+    .life-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .life-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .life-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* Contact Section */
+    .contact-content {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-content p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .contact-link:hover {
+      background: var(--bg-secondary);
+      border-color: var(--accent-1);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Arcade Section */
+    .arcade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .game-card:hover {
+      border-color: var(--accent-3);
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .game-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .game-score {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--accent-4);
+    }
+
+    /* Snake Game */
+    .snake-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #snake-canvas {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .game-controls {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .game-btn {
+      padding: 0.5rem 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .game-btn:hover {
+      border-color: var(--accent-1);
+      background: var(--bg-card);
+    }
+
+    .game-btn.active {
+      border-color: var(--accent-4);
+      color: var(--accent-4);
+    }
+
+    /* Mobile D-Pad */
+    .dpad {
+      display: none;
+      grid-template-columns: repeat(3, 48px);
+      grid-template-rows: repeat(3, 48px);
+      gap: 4px;
+      margin-top: 1rem;
+    }
+
+    .dpad-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dpad-btn:active {
+      background: var(--accent-1);
+      color: var(--bg-primary);
+    }
+
+    .dpad-btn.empty {
+      visibility: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .dpad {
+        display: grid;
+      }
+    }
+
+    /* Typing Game */
+    .typing-container {
+      text-align: center;
+    }
+
+    .typing-display {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      min-height: 100px;
+      margin-bottom: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    .typing-display .correct {
+      color: var(--accent-4);
+    }
+
+    .typing-display .incorrect {
+      color: #ef4444;
+      text-decoration: underline;
+    }
+
+    .typing-display .current {
+      background: var(--accent-1);
+      color: var(--bg-primary);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .typing-display .pending {
+      color: var(--text-secondary);
+    }
+
+    #typing-input {
+      width: 100%;
+      padding: 1rem;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    #typing-input:focus {
+      border-color: var(--accent-1);
+    }
+
+    .typing-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .typing-stat {
+      text-align: center;
+    }
+
+    .typing-stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .typing-stat-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Reaction Game */
+    .reaction-container {
+      text-align: center;
+    }
+
+    #reaction-box {
+      width: 100%;
+      height: 200px;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    #reaction-box.waiting {
+      background: #dc2626;
+      border-color: #dc2626;
+    }
+
+    #reaction-box.ready {
+      background: var(--accent-4);
+      border-color: var(--accent-4);
+      color: var(--bg-primary);
+    }
+
+    #reaction-box.clicked {
+      background: var(--accent-1);
+      border-color: var(--accent-1);
+      color: var(--bg-primary);
+    }
+
+    .reaction-history {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .reaction-time {
+      padding: 0.25rem 0.75rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .reaction-time.best {
+      border-color: var(--accent-4);
+      color: var(--accent-4);
+    }
+
+    /* Click Speed Game */
+    .click-container {
+      text-align: center;
+    }
+
+    #click-box {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+      border: none;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      color: white;
+    }
+
+    #click-box:active {
+      transform: scale(0.98);
+    }
+
+    #click-box .click-count {
+      font-size: 3rem;
+      font-weight: 800;
+    }
+
+    #click-box .click-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .click-timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2rem;
+      margin-top: 1rem;
+      color: var(--accent-1);
+    }
+
+    .click-result {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Konami Easter Egg */
+    .konami-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .konami-overlay.active {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .konami-content {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .konami-content h2 {
+      font-size: 2rem;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .konami-content p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .matrix-rain {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero {
+        padding: 6rem 1.5rem 3rem;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+    }
+
+    /* Scroll animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="gradient-bg"></div>
+
+  <nav>
+    <div class="logo">ES</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#arcade">Arcade</a></li>
+      <li><a href="#life">Life</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Building at Amazon
+    </div>
+    <h1>
+      Hey, I'm <span class="gradient-text">Ezra</span>
+    </h1>
+    <p class="hero-subtitle">
+      Software Engineer building large-scale data infrastructure that processes tens of billions of events daily. Based in SF, originally from Boston. When I'm not coding, I'm probably DJing, exploring the Bay, or watching the Celtics.
+    </p>
+    <div class="hero-links">
+      <a href="mailto:ezrasavitz@gmail.com" class="btn btn-primary">Get in Touch</a>
+      <a href="https://github.com/esavitz" target="_blank" class="btn btn-secondary">GitHub</a>
+      <a href="https://linkedin.com/in/esavitz" target="_blank" class="btn btn-secondary">LinkedIn</a>
+    </div>
+  </section>
+
+  <section id="about" class="fade-in">
+    <div class="section-header">
+      <div class="section-label">// About</div>
+      <h2 class="section-title">A bit about me</h2>
+    </div>
+    <div class="about-content">
+      <div class="about-text">
+        <p>
+          I'm a Software Engineer on Amazon's Retail Search ML Data Platform team in Palo Alto. I build the distributed data infrastructure that powers Search ML features across Amazon's 100+ petabyte data lake.
+        </p>
+        <p>
+          My work spans everything from designing customer-engagement attribution systems processing billions of daily events, to modernizing legacy pipelines, to building AI-powered tools that help engineers validate data faster.
+        </p>
+        <p>
+          I graduated from UMass Amherst with a B.S. in Computer Science (3.98 GPA), and I've been at Amazon since my internship in 2022.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">100+</div>
+          <div class="stat-label">Petabytes in data lake</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">10B+</div>
+          <div class="stat-label">Daily events processed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$10M+</div>
+          <div class="stat-label">Revenue from ML models</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3.98</div>
+          <div class="stat-label">GPA at UMass</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="fade-in">
+    <div class="section-header">
+      <div class="section-label">// Experience</div>
+      <h2 class="section-title">Where I've worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Oct 2025 - Present</div>
+        <h3 class="timeline-title">Software Development Engineer II</h3>
+        <div class="timeline-company">Amazon - Palo Alto, CA</div>
+        <ul class="timeline-highlights">
+          <li>Architected a self-service data validation platform using React, S3, and Claude on AWS Bedrock, reducing issue-resolution time from weeks to minutes</li>
+          <li>Built Jupyter notebook interface and AI assistant for data validation workflows</li>
+          <li>Mentored intern on implementing sandbox environment using AWS Lambda</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Aug 2023 - Oct 2025</div>
+        <h3 class="timeline-title">Software Development Engineer I</h3>
+        <div class="timeline-company">Amazon - Palo Alto, CA</div>
+        <ul class="timeline-highlights">
+          <li>Led design of customer-engagement attribution system processing tens of billions of daily events; dataset trained models generating $10M+ in search revenue</li>
+          <li>Designed type-safe data-model library consolidating 13+ packages into single compile-time-validated system</li>
+          <li>Migrated 100+ production jobs to Infrastructure-as-Code using AWS CDK; upgraded to Spark 3.5 and JDK 17</li>
+          <li>Led deprecation strategy for legacy systems across 9 packages, 70+ schemas, 40+ tables - reclaimed tens of petabytes, delivering multi-million dollar annual savings</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Jun 2022 - Aug 2022</div>
+        <h3 class="timeline-title">Software Development Engineer Intern</h3>
+        <div class="timeline-company">Amazon - Palo Alto, CA</div>
+        <ul class="timeline-highlights">
+          <li>Designed cloud-native backfill framework with data-hole detection and self-healing, reducing manual effort by ~90%</li>
+          <li>Built orchestration workflows processing 500+ TB of behavioral data across 30+ marketplaces</li>
+          <li>Presented project to 350+ Search engineers and senior leadership</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Jun 2021 - Aug 2021</div>
+        <h3 class="timeline-title">Software Engineer Intern</h3>
+        <div class="timeline-company">Orbit Research - North Andover, MA</div>
+        <ul class="timeline-highlights">
+          <li>Designed Python diagnostic tool reducing device troubleshooting time by ~50%</li>
+          <li>Built real-time serial communication and firmware parsing pipelines</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="fade-in">
+    <div class="section-header">
+      <div class="section-label">// Skills</div>
+      <h2 class="section-title">What I work with</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3><span>&#60;/&#62;</span> Languages</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Scala</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Bash</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3><span>&#9881;</span> Data & Processing</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Spark</span>
+          <span class="skill-tag">Airflow</span>
+          <span class="skill-tag">Iceberg</span>
+          <span class="skill-tag">Data Lakes</span>
+          <span class="skill-tag">Glue Catalog</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3><span>&#9729;</span> AWS Services</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">EMR</span>
+          <span class="skill-tag">Glue</span>
+          <span class="skill-tag">S3</span>
+          <span class="skill-tag">MWAA</span>
+          <span class="skill-tag">Athena</span>
+          <span class="skill-tag">Lambda</span>
+          <span class="skill-tag">IAM</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3><span>&#128736;</span> Infrastructure</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS CDK</span>
+          <span class="skill-tag">Smithy</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">API Gateway</span>
+          <span class="skill-tag">Jupyter</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="arcade" class="fade-in">
+    <div class="section-header">
+      <div class="section-label">// Arcade</div>
+      <h2 class="section-title">Take a break, play a game</h2>
+    </div>
+    <div class="arcade-grid">
+      <!-- Snake Game -->
+      <div class="game-card">
+        <div class="game-header">
+          <div class="game-title"><span>&#128013;</span> Snake</div>
+          <div class="game-score">Score: <span id="snake-score">0</span></div>
+        </div>
+        <div class="snake-container">
+          <canvas id="snake-canvas" width="280" height="280"></canvas>
+          <div class="game-controls">
+            <button class="game-btn" id="snake-start">Start Game</button>
+            <button class="game-btn" id="snake-pause">Pause</button>
+          </div>
+          <div class="dpad">
+            <div class="dpad-btn empty"></div>
+            <button class="dpad-btn" data-dir="up">&#9650;</button>
+            <div class="dpad-btn empty"></div>
+            <button class="dpad-btn" data-dir="left">&#9664;</button>
+            <div class="dpad-btn empty"></div>
+            <button class="dpad-btn" data-dir="right">&#9654;</button>
+            <div class="dpad-btn empty"></div>
+            <button class="dpad-btn" data-dir="down">&#9660;</button>
+            <div class="dpad-btn empty"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing Speed Test -->
+      <div class="game-card">
+        <div class="game-header">
+          <div class="game-title"><span>&#9000;</span> Typing Test</div>
+          <div class="game-score">Best: <span id="typing-best">--</span> WPM</div>
+        </div>
+        <div class="typing-container">
+          <div class="typing-display" id="typing-display">
+            Click the input below and start typing to begin...
+          </div>
+          <input type="text" id="typing-input" placeholder="Start typing..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <div class="typing-stats">
+            <div class="typing-stat">
+              <div class="typing-stat-value" id="typing-wpm">0</div>
+              <div class="typing-stat-label">WPM</div>
+            </div>
+            <div class="typing-stat">
+              <div class="typing-stat-value" id="typing-accuracy">100</div>
+              <div class="typing-stat-label">Accuracy %</div>
+            </div>
+            <div class="typing-stat">
+              <div class="typing-stat-value" id="typing-time">60</div>
+              <div class="typing-stat-label">Seconds</div>
+            </div>
+          </div>
+          <div class="game-controls">
+            <button class="game-btn" id="typing-reset">New Text</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reaction Time -->
+      <div class="game-card">
+        <div class="game-header">
+          <div class="game-title"><span>&#9889;</span> Reaction Time</div>
+          <div class="game-score">Best: <span id="reaction-best">--</span>ms</div>
+        </div>
+        <div class="reaction-container">
+          <div id="reaction-box">Click to Start</div>
+          <div class="reaction-history" id="reaction-history"></div>
+        </div>
+      </div>
+
+      <!-- Click Speed -->
+      <div class="game-card">
+        <div class="game-header">
+          <div class="game-title"><span>&#128433;</span> Click Speed</div>
+          <div class="game-score">Best: <span id="click-best">--</span> CPS</div>
+        </div>
+        <div class="click-container">
+          <div id="click-box">
+            <div class="click-count" id="click-count">0</div>
+            <div class="click-label">Click to start!</div>
+          </div>
+          <div class="click-timer" id="click-timer">5.00</div>
+          <div class="click-result" id="click-result"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="life" class="fade-in">
+    <div class="section-header">
+      <div class="section-label">// Life</div>
+      <h2 class="section-title">Outside of work</h2>
+    </div>
+    <div class="life-grid">
+      <div class="life-card">
+        <div class="life-icon">&#127944;</div>
+        <h3>Boston Sports</h3>
+        <p>Die-hard Celtics fan and general Boston sports enthusiast. Been following the NFL closely lately. There's nothing like watching the C's bring home another banner.</p>
+      </div>
+      <div class="life-card">
+        <div class="life-icon">&#127926;</div>
+        <h3>Learning to DJ</h3>
+        <p>Currently diving into the world of DJing. Learning to mix, blend tracks, and read the room. It's the perfect intersection of music and technical skill.</p>
+      </div>
+      <div class="life-card">
+        <div class="life-icon">&#127759;</div>
+        <h3>Bay Area Explorer</h3>
+        <p>SF has so much to offer. Whether it's hiking in Marin, finding a new neighborhood spot, or a weekend trip up the coast - always down to explore.</p>
+      </div>
+      <div class="life-card">
+        <div class="life-icon">&#127911;</div>
+        <h3>Live Music</h3>
+        <p>Concerts are my thing. There's nothing like experiencing music live - the energy, the crowd, the unexpected moments. Always hunting for the next show.</p>
+      </div>
+      <div class="life-card">
+        <div class="life-icon">&#127837;</div>
+        <h3>Food Adventures</h3>
+        <p>The Bay Area food scene is incredible. Always trying new restaurants, cuisines, and spots. If you have a recommendation, I'm all ears.</p>
+      </div>
+      <div class="life-card">
+        <div class="life-icon">&#129309;</div>
+        <h3>Good People</h3>
+        <p>At the end of the day, it's about the people. Hanging out with friends, meeting new folks, having real conversations - that's what it's all about.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="fade-in">
+    <div class="section-header" style="text-align: center;">
+      <div class="section-label">// Contact</div>
+      <h2 class="section-title">Let's connect</h2>
+    </div>
+    <div class="contact-content">
+      <p>Whether you want to talk about data engineering, grab coffee in SF, share DJ tips, or debate which Celtics championship was the best - I'm always down to chat.</p>
+      <div class="contact-links">
+        <a href="mailto:ezrasavitz@gmail.com" class="contact-link">
+          &#9993; ezrasavitz@gmail.com
+        </a>
+        <a href="tel:+18572311656" class="contact-link">
+          &#9742; (857) 231-1656
+        </a>
+        <a href="https://github.com/esavitz" target="_blank" class="contact-link">
+          GitHub
+        </a>
+        <a href="https://linkedin.com/in/esavitz" target="_blank" class="contact-link">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Konami Code Easter Egg -->
+  <div class="konami-overlay" id="konami-overlay">
+    <canvas class="matrix-rain" id="matrix-canvas"></canvas>
+    <div class="konami-content">
+      <h2>&#127918; You found the secret! &#127918;</h2>
+      <p>You entered the Konami Code. You're clearly a person of culture.</p>
+      <button class="btn btn-primary" onclick="document.getElementById('konami-overlay').classList.remove('active')">Back to Reality</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>Built with caffeine and curiosity in San Francisco</p>
+  </footer>
+
+  <script>
+    // Scroll animation observer
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Smooth nav background on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        nav.style.background = 'rgba(10, 10, 11, 0.95)';
+      } else {
+        nav.style.background = 'rgba(10, 10, 11, 0.8)';
+      }
+    });
+
+    // ==================== SNAKE GAME ====================
+    const snakeCanvas = document.getElementById('snake-canvas');
+    const snakeCtx = snakeCanvas.getContext('2d');
+    const gridSize = 14;
+    const tileCount = snakeCanvas.width / gridSize;
+
+    let snake = [{x: 10, y: 10}];
+    let food = {x: 15, y: 15};
+    let dx = 0, dy = 0;
+    let snakeScore = 0;
+    let snakeGame = null;
+    let snakePaused = false;
+
+    function drawSnake() {
+      snakeCtx.fillStyle = '#111113';
+      snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+
+      // Draw grid
+      snakeCtx.strokeStyle = '#1a1a1d';
+      for (let i = 0; i <= tileCount; i++) {
+        snakeCtx.beginPath();
+        snakeCtx.moveTo(i * gridSize, 0);
+        snakeCtx.lineTo(i * gridSize, snakeCanvas.height);
+        snakeCtx.stroke();
+        snakeCtx.beginPath();
+        snakeCtx.moveTo(0, i * gridSize);
+        snakeCtx.lineTo(snakeCanvas.width, i * gridSize);
+        snakeCtx.stroke();
+      }
+
+      // Draw food with glow
+      snakeCtx.shadowBlur = 10;
+      snakeCtx.shadowColor = '#f472b6';
+      snakeCtx.fillStyle = '#f472b6';
+      snakeCtx.beginPath();
+      snakeCtx.arc(food.x * gridSize + gridSize/2, food.y * gridSize + gridSize/2, gridSize/2 - 2, 0, Math.PI * 2);
+      snakeCtx.fill();
+      snakeCtx.shadowBlur = 0;
+
+      // Draw snake
+      snake.forEach((segment, index) => {
+        const gradient = snakeCtx.createLinearGradient(
+          segment.x * gridSize, segment.y * gridSize,
+          segment.x * gridSize + gridSize, segment.y * gridSize + gridSize
+        );
+        gradient.addColorStop(0, '#22d3ee');
+        gradient.addColorStop(1, '#a78bfa');
+        snakeCtx.fillStyle = gradient;
+        snakeCtx.fillRect(segment.x * gridSize + 1, segment.y * gridSize + 1, gridSize - 2, gridSize - 2);
+      });
+    }
+
+    function updateSnake() {
+      if (snakePaused || (dx === 0 && dy === 0)) return;
+
+      const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+
+      // Wall collision
+      if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+        gameOver();
+        return;
+      }
+
+      // Self collision
+      if (snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+        gameOver();
+        return;
+      }
+
+      snake.unshift(head);
+
+      if (head.x === food.x && head.y === food.y) {
+        snakeScore += 10;
+        document.getElementById('snake-score').textContent = snakeScore;
+        placeFood();
+      } else {
+        snake.pop();
+      }
+
+      drawSnake();
+    }
+
+    function placeFood() {
+      do {
+        food = {
+          x: Math.floor(Math.random() * tileCount),
+          y: Math.floor(Math.random() * tileCount)
+        };
+      } while (snake.some(seg => seg.x === food.x && seg.y === food.y));
+    }
+
+    function gameOver() {
+      clearInterval(snakeGame);
+      snakeGame = null;
+      dx = 0; dy = 0;
+      snakeCtx.fillStyle = 'rgba(0,0,0,0.7)';
+      snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+      snakeCtx.fillStyle = '#fff';
+      snakeCtx.font = 'bold 20px Inter';
+      snakeCtx.textAlign = 'center';
+      snakeCtx.fillText('Game Over!', snakeCanvas.width/2, snakeCanvas.height/2 - 10);
+      snakeCtx.font = '14px Inter';
+      snakeCtx.fillText('Score: ' + snakeScore, snakeCanvas.width/2, snakeCanvas.height/2 + 15);
+    }
+
+    function startSnake() {
+      snake = [{x: 10, y: 10}];
+      dx = 0; dy = 0;
+      snakeScore = 0;
+      snakePaused = false;
+      document.getElementById('snake-score').textContent = '0';
+      placeFood();
+      drawSnake();
+      if (snakeGame) clearInterval(snakeGame);
+      snakeGame = setInterval(updateSnake, 100);
+    }
+
+    document.getElementById('snake-start').addEventListener('click', startSnake);
+    document.getElementById('snake-pause').addEventListener('click', () => {
+      snakePaused = !snakePaused;
+      document.getElementById('snake-pause').textContent = snakePaused ? 'Resume' : 'Pause';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!snakeGame) return;
+      switch(e.key) {
+        case 'ArrowUp': if (dy !== 1) { dx = 0; dy = -1; } break;
+        case 'ArrowDown': if (dy !== -1) { dx = 0; dy = 1; } break;
+        case 'ArrowLeft': if (dx !== 1) { dx = -1; dy = 0; } break;
+        case 'ArrowRight': if (dx !== -1) { dx = 1; dy = 0; } break;
+      }
+    });
+
+    // Mobile D-Pad
+    document.querySelectorAll('.dpad-btn[data-dir]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dir = btn.dataset.dir;
+        switch(dir) {
+          case 'up': if (dy !== 1) { dx = 0; dy = -1; } break;
+          case 'down': if (dy !== -1) { dx = 0; dy = 1; } break;
+          case 'left': if (dx !== 1) { dx = -1; dy = 0; } break;
+          case 'right': if (dx !== -1) { dx = 1; dy = 0; } break;
+        }
+      });
+    });
+
+    drawSnake();
+
+    // ==================== TYPING GAME ====================
+    const typingTexts = [
+      "The quick brown fox jumps over the lazy dog.",
+      "Pack my box with five dozen liquor jugs.",
+      "How vexingly quick daft zebras jump!",
+      "Sphinx of black quartz judge my vow.",
+      "Two driven jocks help fax my big quiz.",
+      "The five boxing wizards jump quickly.",
+      "Jackdaws love my big sphinx of quartz.",
+      "Crazy Frederick bought many very exquisite opal jewels.",
+      "We promptly judged antique ivory buckles for the next prize.",
+      "A mad boxer shot a quick gloved jab to the jaw of his dizzy opponent.",
+      "The job requires extra pluck and zeal from every young wage earner.",
+      "Just work for improved basic techniques to maximize your typing skill."
+    ];
+
+    let typingText = '';
+    let typingIndex = 0;
+    let typingStartTime = null;
+    let typingTimer = null;
+    let typingCorrect = 0;
+    let typingErrors = 0;
+    let typingBest = localStorage.getItem('typingBest') || null;
+
+    if (typingBest) document.getElementById('typing-best').textContent = typingBest;
+
+    function initTyping() {
+      typingText = typingTexts[Math.floor(Math.random() * typingTexts.length)];
+      typingIndex = 0;
+      typingStartTime = null;
+      typingCorrect = 0;
+      typingErrors = 0;
+      document.getElementById('typing-input').value = '';
+      document.getElementById('typing-wpm').textContent = '0';
+      document.getElementById('typing-accuracy').textContent = '100';
+      document.getElementById('typing-time').textContent = '60';
+      if (typingTimer) clearInterval(typingTimer);
+      renderTypingText();
+    }
+
+    function renderTypingText() {
+      const display = document.getElementById('typing-display');
+      let html = '';
+      for (let i = 0; i < typingText.length; i++) {
+        if (i < typingIndex) {
+          html += `<span class="correct">${typingText[i]}</span>`;
+        } else if (i === typingIndex) {
+          html += `<span class="current">${typingText[i]}</span>`;
+        } else {
+          html += `<span class="pending">${typingText[i]}</span>`;
+        }
+      }
+      display.innerHTML = html;
+    }
+
+    document.getElementById('typing-input').addEventListener('input', (e) => {
+      if (!typingStartTime) {
+        typingStartTime = Date.now();
+        typingTimer = setInterval(() => {
+          const elapsed = Math.floor((Date.now() - typingStartTime) / 1000);
+          const remaining = Math.max(0, 60 - elapsed);
+          document.getElementById('typing-time').textContent = remaining;
+
+          if (remaining <= 0) {
+            finishTyping();
+          }
+        }, 100);
+      }
+
+      const input = e.target.value;
+      const lastChar = input[input.length - 1];
+
+      if (lastChar === typingText[typingIndex]) {
+        typingCorrect++;
+        typingIndex++;
+        e.target.value = '';
+
+        // Calculate WPM
+        const elapsed = (Date.now() - typingStartTime) / 1000 / 60;
+        const wpm = Math.round((typingCorrect / 5) / elapsed);
+        document.getElementById('typing-wpm').textContent = wpm;
+
+        // Calculate accuracy
+        const total = typingCorrect + typingErrors;
+        const accuracy = total > 0 ? Math.round((typingCorrect / total) * 100) : 100;
+        document.getElementById('typing-accuracy').textContent = accuracy;
+
+        if (typingIndex >= typingText.length) {
+          finishTyping();
+        }
+      } else if (lastChar) {
+        typingErrors++;
+        e.target.value = '';
+      }
+
+      renderTypingText();
+    });
+
+    function finishTyping() {
+      clearInterval(typingTimer);
+      const elapsed = (Date.now() - typingStartTime) / 1000 / 60;
+      const wpm = Math.round((typingCorrect / 5) / elapsed);
+
+      if (!typingBest || wpm > parseInt(typingBest)) {
+        typingBest = wpm;
+        localStorage.setItem('typingBest', wpm);
+        document.getElementById('typing-best').textContent = wpm;
+      }
+
+      document.getElementById('typing-input').blur();
+    }
+
+    document.getElementById('typing-reset').addEventListener('click', initTyping);
+    initTyping();
+
+    // ==================== REACTION TIME GAME ====================
+    let reactionState = 'idle';
+    let reactionTimeout = null;
+    let reactionStartTime = null;
+    let reactionTimes = [];
+    let reactionBest = localStorage.getItem('reactionBest') || null;
+
+    if (reactionBest) document.getElementById('reaction-best').textContent = reactionBest;
+
+    const reactionBox = document.getElementById('reaction-box');
+
+    reactionBox.addEventListener('click', () => {
+      if (reactionState === 'idle') {
+        reactionState = 'waiting';
+        reactionBox.className = 'waiting';
+        reactionBox.textContent = 'Wait for green...';
+
+        const delay = 1000 + Math.random() * 3000;
+        reactionTimeout = setTimeout(() => {
+          reactionState = 'ready';
+          reactionBox.className = 'ready';
+          reactionBox.textContent = 'CLICK NOW!';
+          reactionStartTime = Date.now();
+        }, delay);
+      } else if (reactionState === 'waiting') {
+        clearTimeout(reactionTimeout);
+        reactionState = 'idle';
+        reactionBox.className = '';
+        reactionBox.textContent = 'Too early! Click to try again';
+      } else if (reactionState === 'ready') {
+        const reactionTime = Date.now() - reactionStartTime;
+        reactionTimes.push(reactionTime);
+        if (reactionTimes.length > 5) reactionTimes.shift();
+
+        reactionBox.className = 'clicked';
+        reactionBox.textContent = reactionTime + 'ms';
+        reactionState = 'idle';
+
+        if (!reactionBest || reactionTime < parseInt(reactionBest)) {
+          reactionBest = reactionTime;
+          localStorage.setItem('reactionBest', reactionTime);
+          document.getElementById('reaction-best').textContent = reactionTime;
+        }
+
+        renderReactionHistory();
+
+        setTimeout(() => {
+          reactionBox.className = '';
+          reactionBox.textContent = 'Click to try again';
+        }, 1500);
+      }
+    });
+
+    function renderReactionHistory() {
+      const history = document.getElementById('reaction-history');
+      const best = Math.min(...reactionTimes);
+      history.innerHTML = reactionTimes.map(t =>
+        `<span class="reaction-time${t === best ? ' best' : ''}">${t}ms</span>`
+      ).join('');
+    }
+
+    // ==================== CLICK SPEED GAME ====================
+    let clickCount = 0;
+    let clickActive = false;
+    let clickTimer = null;
+    let clickBest = localStorage.getItem('clickBest') || null;
+
+    if (clickBest) document.getElementById('click-best').textContent = clickBest;
+
+    const clickBox = document.getElementById('click-box');
+    const clickCountEl = document.getElementById('click-count');
+    const clickTimerEl = document.getElementById('click-timer');
+    const clickResultEl = document.getElementById('click-result');
+
+    clickBox.addEventListener('click', () => {
+      if (!clickActive) {
+        clickActive = true;
+        clickCount = 0;
+        clickCountEl.textContent = '0';
+        clickResultEl.textContent = '';
+
+        let timeLeft = 5.00;
+        clickTimerEl.textContent = timeLeft.toFixed(2);
+
+        clickTimer = setInterval(() => {
+          timeLeft -= 0.01;
+          clickTimerEl.textContent = Math.max(0, timeLeft).toFixed(2);
+
+          if (timeLeft <= 0) {
+            clearInterval(clickTimer);
+            clickActive = false;
+            const cps = (clickCount / 5).toFixed(1);
+            clickResultEl.textContent = `${cps} clicks per second!`;
+
+            if (!clickBest || parseFloat(cps) > parseFloat(clickBest)) {
+              clickBest = cps;
+              localStorage.setItem('clickBest', cps);
+              document.getElementById('click-best').textContent = cps;
+            }
+          }
+        }, 10);
+      } else {
+        clickCount++;
+        clickCountEl.textContent = clickCount;
+      }
+    });
+
+    // ==================== KONAMI CODE EASTER EGG ====================
+    const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    let konamiIndex = 0;
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === konamiCode[konamiIndex]) {
+        konamiIndex++;
+        if (konamiIndex === konamiCode.length) {
+          activateKonami();
+          konamiIndex = 0;
+        }
+      } else {
+        konamiIndex = 0;
+      }
+    });
+
+    function activateKonami() {
+      const overlay = document.getElementById('konami-overlay');
+      overlay.classList.add('active');
+
+      // Matrix rain effect
+      const canvas = document.getElementById('matrix-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*';
+      const fontSize = 14;
+      const columns = canvas.width / fontSize;
+      const drops = Array(Math.floor(columns)).fill(1);
+
+      function drawMatrix() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = fontSize + 'px JetBrains Mono';
+
+        for (let i = 0; i < drops.length; i++) {
+          const char = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }
+
+      const matrixInterval = setInterval(drawMatrix, 35);
+
+      overlay.addEventListener('click', function handler(e) {
+        if (e.target === overlay || e.target.tagName === 'BUTTON') {
+          overlay.classList.remove('active');
+          clearInterval(matrixInterval);
+          overlay.removeEventListener('click', handler);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
